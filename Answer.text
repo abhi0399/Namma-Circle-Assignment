@@ -1,0 +1,62 @@
+Internship Assignment Responses
+
+1. Preventing duplicate candidate referrals to the same company
+
+To make sure same candidate is not refered twice to same company, 
+I would handle it both in cache, database and backend code.
+In DB, I’d keep a referral table with fields like candidate_id and company_id.
+Then I’d put a unique constraint on that pair. That way, 
+if someone tries to insert same candidate for same company again, DB will block it.
+
+On backend side, before adding new referral, system can check if already exists.
+If yes, then just return a msg saying “candidate already refered.”
+This way data stays clean and no duplicate referrals happen.
+
+2. What happens when you type a URL in the browser
+When user types a URL in browser, these steps happen:
+
+Browser first checks its cache to see if info is already stored.
+If not, it does DNS lookup to get IP address for the domain.
+With IP, browser sends HTTP/HTTPS request to server.
+Server processes and sends back response with HTML, CSS, JS.
+Browser downloads those files and renders the page for user.
+
+3. Java and Spring Boot versions used
+Java Version: 17
+Spring Boot Version: 3.x
+
+These are common choices for modern backend dev.
+
+4. Explanation of Spring Boot annotations
+
+@SpringBootApplication → used in main class, enables auto config and component scan, helps start app.
+
+@Entity → marks a class as DB entity, maps to table.
+
+@Service → used for service layer classes with business logic.
+
+@Autowired → for dependency injection, Spring provides required object.
+
+@Repository → for DB interaction classes, CRUD ops.
+
+@Id → marks primary key of entity.
+
+@Transactional → makes sure DB ops run inside transaction, rollback if fails.
+
+
+6. Improving performance and reducing latency for nammacircle.in
+As backend engineer, I’d look at few things:
+
+First, check logs and monitoring to find slow APIs.
+
+Second, optimize DB queries with indexes and avoid extra queries.
+
+Third, add caching for data that is used alot, so we don’t hit DB every time.
+
+Fourth, make sure APIs only return needed data, not huge payloads.
+
+Finally, if traffic grows, use load balancing and scale servers horizontally.
+
+For example, one simple optimization is caching. Right now every request goes to DB, which is slow.
+If we keep common data in memory or use cache like Redis, then next time same request comes it can be served much faster.
+This reduces latency and also takes load off DB. It’s a small step but can make big improvemnt in performance.
